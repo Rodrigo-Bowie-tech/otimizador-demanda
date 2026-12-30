@@ -130,7 +130,7 @@ function artigoDaCarta(s, i, assunto) {
     <div class="consulta-texto">
       <p class="posicao-rotulo">${POSICOES[i].nome} <small>— ${POSICOES[i].descricao}</small></p>
       <div class="consulta-topo">
-        <h3>${s.carta.numero} · ${s.carta.nome}</h3>
+        <h3>${tituloDaCarta(s.carta)}</h3>
         <button type="button" class="remover" aria-label="Remover ${s.carta.nome}">✕</button>
       </div>
       <div class="orientacao" role="radiogroup" aria-label="Posição da carta">

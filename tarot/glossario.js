@@ -56,10 +56,11 @@ function mostrar(carta, rolar = true) {
     <article class="consulta-carta glossario-carta">
       <figure class="consulta-figura"></figure>
       <div class="consulta-texto">
-        <h3 class="glossario-titulo">${carta.numero} · ${carta.nome}</h3>
+        <h3 class="glossario-titulo">${tituloDaCarta(carta)}</h3>
         <p class="palavras">${carta.palavras.join(" · ")}</p>
         <p class="glossario-etiquetas">
           <span class="selo ${energia.classe}">Energia ${energia.rotulo.toLowerCase()}</span>
+          <span class="etiqueta">${nomeDoArcano(carta)}</span>
           <span class="etiqueta">${NOMES_DOS_GRUPOS[extra.grupo]}</span>
         </p>
         <h4>Em pé</h4>

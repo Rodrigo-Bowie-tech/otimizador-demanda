@@ -106,10 +106,12 @@ function ligarCampoNome(input, aoMudar) {
 // ---------- Face da carta ----------
 
 // Frente com a imagem da carta; se a imagem não carregar, mostra número, símbolo e nome.
-function frenteDaCarta(carta) {
+// adiar = true só baixa a imagem quando ela está perto de aparecer na tela (galerias).
+function frenteDaCarta(carta, adiar = false) {
   const conteudo = document.createElement("div");
   conteudo.className = "frente-conteudo com-imagem";
   const img = document.createElement("img");
+  if (adiar) img.loading = "lazy";
   img.src = carta.imagem;
   img.alt = carta.nome;
   img.addEventListener("error", () => {
@@ -125,11 +127,27 @@ function frenteDaCarta(carta) {
 
 // ---------- Galeria de cartas ----------
 
-function textoDeBusca(carta) {
-  return semAcentos([carta.nome, carta.numero, String(carta.indice), ...carta.palavras].join(" "));
+// "XIII · A Morte" nos Maiores; nos Menores o nome já traz o número ("Sete de Copas").
+function tituloDaCarta(carta) {
+  return carta.naipe ? carta.nome : `${carta.numero} · ${carta.nome}`;
 }
 
-// Monta a galeria com as 22 cartas e liga o campo de busca.
+function nomeDoArcano(carta) {
+  return carta.naipe ? `Arcano Menor · ${NAIPES[carta.naipe].nome}` : "Arcano Maior";
+}
+
+function textoDeBusca(carta) {
+  const numero = carta.naipe ? (carta.valor <= 10 ? carta.valor : "") : carta.indice;
+  return semAcentos([carta.nome, carta.numero, numero, nomeDoArcano(carta), ...carta.palavras].join(" "));
+}
+
+// Estes termos valem só como palavra inteira, senão "1" traria também o 10, "ás" qualquer palavra
+// com "as", "dez" traria "rapidez" e "paus", "pausa". Os demais podem ser um pedaço da palavra.
+function combinaComTermo(texto, termo) {
+  return /^(\d+|[ivx]+|as|dez|paus)$/.test(termo) ? texto.split(/\s+/).includes(termo) : texto.includes(termo);
+}
+
+// Monta a galeria com todas as cartas e liga o campo de busca.
 // el: { galeria, busca, contagem, vazia }; aoTocar(carta) é chamado quando uma carta é tocada.
 // Retorna a função de filtro, que devolve as cartas visíveis.
 function criarGaleria(el, aoTocar) {
@@ -142,8 +160,8 @@ function criarGaleria(el, aoTocar) {
     botao.setAttribute("aria-pressed", "false");
     botao.innerHTML = `
       <span class="miniatura-imagem"><span class="miniatura-posicao" hidden></span></span>
-      <span class="miniatura-nome">${carta.numero} · ${carta.nome}</span>`;
-    botao.querySelector(".miniatura-imagem").appendChild(frenteDaCarta(carta));
+      <span class="miniatura-nome">${tituloDaCarta(carta)}</span>`;
+    botao.querySelector(".miniatura-imagem").appendChild(frenteDaCarta(carta, true));
     botao.addEventListener("click", () => aoTocar(carta));
     el.galeria.appendChild(botao);
   }
@@ -152,7 +170,7 @@ function criarGaleria(el, aoTocar) {
     const termos = semAcentos(el.busca.value).split(/\s+/).filter(Boolean);
     const visiveis = [];
     for (const botao of el.galeria.children) {
-      const mostra = termos.every((t) => botao.dataset.busca.includes(t));
+      const mostra = termos.every((t) => combinaComTermo(botao.dataset.busca, t));
       botao.hidden = !mostra;
       if (mostra) visiveis.push(CARTAS[Number(botao.dataset.indice)]);
     }

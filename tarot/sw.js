@@ -1,6 +1,6 @@
 // Service worker: guarda o app no celular para abrir mesmo sem internet.
 // Ao mudar qualquer arquivo do app, aumente VERSAO para os celulares baixarem a nova versão.
-const VERSAO = "tarot-v2";
+const VERSAO = "tarot-v3";
 
 const ARQUIVOS = [
   "./",
@@ -19,7 +19,7 @@ const ARQUIVOS = [
   "icones/icone-512.png",
   "icones/icone-maskable-512.png",
   "icones/apple-touch-icon.png",
-  ...Array.from({ length: 22 }, (_, i) => `imagens/${String(i).padStart(2, "0")}.jpg`)
+  ...Array.from({ length: 78 }, (_, i) => `imagens/${String(i).padStart(2, "0")}.jpg`)
 ];
 
 self.addEventListener("install", (evento) => {

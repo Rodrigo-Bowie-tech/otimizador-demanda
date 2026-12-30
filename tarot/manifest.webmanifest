@@ -1,7 +1,7 @@
 {
   "name": "Tarot das Três Cartas",
   "short_name": "Tarot",
-  "description": "Tiragem de três cartas, consulta de tiragens e glossário dos Arcanos Maiores.",
+  "description": "Tiragem de três cartas, consulta de tiragens e glossário das 78 cartas.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
